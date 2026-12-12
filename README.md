@@ -26,4 +26,4 @@ rules:
 ## 规则内容
 
 - DOMAIN-SUFFIX,metaaivm.com
-- DOMAIN-SUFFIX,hatch-api.meta.ai
+- DOMAIN-SUFFIX,meta.ai
