@@ -11,6 +11,7 @@ rule-providers:
   muse:
     type: http
     behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/EchoJen/muse-rules/refs/heads/main/muse.list
     path: ./ruleset/muse.list
     interval: 86400
