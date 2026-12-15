@@ -1,0 +1,12 @@
+name: Muse 规则保留
+desc: 订阅更新后自动保留 RULE-SET,muse,MetaAI，排在 facebook 与 GFWList 之前
+rule-providers:
+  muse:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/EchoJen/muse-rules/refs/heads/main/muse.list
+    path: ./ruleset/muse.list
+    interval: 86400
+rules:
+  - RULE-SET,muse,MetaAI
