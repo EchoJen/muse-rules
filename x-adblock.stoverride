@@ -1,0 +1,42 @@
+# X / Twitter 去广告 — Stash 覆写
+# 参考 Reukix/mitmhub 的 presets/x-adblock（Surge 版）移植：
+#   https://github.com/Reukix/mitmhub/tree/main/presets/x-adblock
+# 原理：MITM 解密 x.com / api.x.com / twitter.com / api.twitter.com 四个域名，
+#   1) response 脚本删除 GraphQL 时间线响应中的 promoted 条目；
+#   2) request 脚本本地拦截 /1.1/promoted_content/* 广告上报。
+# 脚本直接引用上游仓库并固定到已审查的提交，避免上游 main 变动未经审查就生效；
+# 上游更新后改下面两个 url 里的提交哈希即可。
+# 前提：Stash 的 MITM CA 已安装到 iPhone 并开启完全信任（设置 → 通用 → 关于本机 → 证书信任设置）。
+# 注意：这是覆写文件，从 Stash「覆写」入口导入，不要从「添加配置」入口导入。
+name: X / Twitter 去广告
+desc: 移除 X/Twitter GraphQL 时间线中的推广条目，并拦截 /1.1/promoted_content/* 广告上报。移植自 Reukix/mitmhub x-adblock 预置模块，需 Stash MITM CA 已安装并完全信任。
+category: 去广告
+author: Reukix/mitmhub（Stash 移植）
+homepage: https://github.com/Reukix/mitmhub
+version: '1.0.0'
+http:
+  mitm:
+    - x.com
+    - api.x.com
+    - twitter.com
+    - api.twitter.com
+  script:
+    # 上游只匹配 api.* 的 /1.1/promoted_content/；这里多覆盖网页版 x.com/i/api/1.1/promoted_content/
+    - match: '^https?://(?:api\.)?(?:x|twitter)\.com(?:/i/api)?/1\.1/promoted_content/'
+      name: x-block-ad-logs
+      type: request
+      require-body: false
+      timeout: 5
+    - match: '^https?://(?:api\.)?(?:x|twitter)\.com(?:/[^?]*)?/graphql/'
+      name: x-strip-graphql-ads
+      type: response
+      require-body: true
+      timeout: 5
+      max-size: 10485760
+script-providers:
+  x-block-ad-logs:
+    url: https://raw.githubusercontent.com/Reukix/mitmhub/89a3303ef252272593ab801679d595d9fdad1c9c/presets/x-adblock/surge/block-logs.js
+    interval: 86400
+  x-strip-graphql-ads:
+    url: https://raw.githubusercontent.com/Reukix/mitmhub/89a3303ef252272593ab801679d595d9fdad1c9c/presets/x-adblock/surge/strip-ads.js
+    interval: 86400
