@@ -3,7 +3,7 @@
 # UPDATED: 2026-12-30
 # CORE: haier-ioc.com covers yshz-user (API), h5 (scan/H5), static, yswl-wx subdomains
 # NOTE: WeChat runtime/payment/map domains are shared by other mini programs; hanging this on DIRECT also sends those shared domains direct and bypasses ad-blocking for them.
-# TOTAL: 14
+# TOTAL: 16
 DOMAIN-SUFFIX,haier-ioc.com
 DOMAIN-SUFFIX,xiaoshouyi.com
 DOMAIN-SUFFIX,servicewechat.com
@@ -18,3 +18,5 @@ DOMAIN-SUFFIX,lbs.gtimg.com
 DOMAIN-SUFFIX,map.qq.com
 DOMAIN-SUFFIX,tenpay.com
 DOMAIN-SUFFIX,wechatpay.com
+DOMAIN-SUFFIX,wxgateway.com
+DOMAIN-SUFFIX,shujupie.com
