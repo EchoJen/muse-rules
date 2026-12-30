@@ -1,0 +1,20 @@
+# NAME: HaiLe Life (海乐生活微信小程序)
+# DESC: Haile Life laundry mini program + WeChat mini-program runtime domains for direct routing (Stash classical, format text)
+# UPDATED: 2026-12-30
+# CORE: haier-ioc.com covers yshz-user (API), h5 (scan/H5), static, yswl-wx subdomains
+# NOTE: WeChat runtime/payment/map domains are shared by other mini programs; hanging this on DIRECT also sends those shared domains direct and bypasses ad-blocking for them.
+# TOTAL: 14
+DOMAIN-SUFFIX,haier-ioc.com
+DOMAIN-SUFFIX,xiaoshouyi.com
+DOMAIN-SUFFIX,servicewechat.com
+DOMAIN-SUFFIX,weixin.qq.com
+DOMAIN-SUFFIX,wx.qq.com
+DOMAIN-SUFFIX,wxs.qq.com
+DOMAIN-SUFFIX,wxapp.tc.qq.com
+DOMAIN-SUFFIX,qpic.cn
+DOMAIN-SUFFIX,qlogo.cn
+DOMAIN-SUFFIX,wx.gtimg.com
+DOMAIN-SUFFIX,lbs.gtimg.com
+DOMAIN-SUFFIX,map.qq.com
+DOMAIN-SUFFIX,tenpay.com
+DOMAIN-SUFFIX,wechatpay.com
